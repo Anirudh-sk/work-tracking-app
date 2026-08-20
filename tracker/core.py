@@ -42,6 +42,9 @@ class Tracker:
         self.poll_interval = self.config["poll_interval_seconds"]
         self.min_session_seconds = self.config["min_session_seconds"]
         self.idle_threshold = self.config["idle_threshold_seconds"]
+        self.idle_threshold_same_window = self.config.get(
+            "idle_threshold_same_window_seconds", self.idle_threshold * 3
+        )
 
         self._current = None  # type: Session | None
         self._was_idle = False
@@ -89,8 +92,16 @@ class Tracker:
 
             self._roll_day_if_needed()
 
+            process_name, title = get_active_window()
+
             idle = get_idle_seconds()
-            if idle >= self.idle_threshold:
+            # Staying in the same app while idle usually means reading, not being away
+            # (a long doc, a long AI response) — give that more slack than switching
+            # away/locking, which should cut the session quickly.
+            same_app_as_session = self._current is not None and process_name == self._current.process_name
+            effective_idle_limit = self.idle_threshold_same_window if same_app_as_session else self.idle_threshold
+
+            if idle >= effective_idle_limit:
                 if not self._was_idle:
                     self._close_current()
                     self._was_idle = True
@@ -98,7 +109,6 @@ class Tracker:
                 continue
             self._was_idle = False
 
-            process_name, title = get_active_window()
             if process_name is None:
                 time.sleep(self.poll_interval)
                 continue
@@ -138,6 +148,7 @@ class Tracker:
     def _roll_day_if_needed(self):
         today = datetime.now().date()
         if today != self._today:
+            self._close_current()  # end yesterday's session at the boundary before resetting counters
             self._today = today
             self.today_billable_seconds = 0.0
             self.today_total_seconds = 0.0

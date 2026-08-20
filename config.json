@@ -2,7 +2,8 @@
   "excel_path": "activity_log.xlsx",
   "poll_interval_seconds": 2,
   "min_session_seconds": 5,
-  "idle_threshold_seconds": 180,
+  "idle_threshold_seconds": 300,
+  "idle_threshold_same_window_seconds": 600,
 
   "blocklist": {
     "process_contains": ["Spotify.exe"],
@@ -15,9 +16,9 @@
 
   "category_rules": [
     { "category": "Meetings",        "match": ["zoom", "google meet", "meet.google", "microsoft teams", "teams.microsoft"] },
-    { "category": "AI Research",     "match": ["claude.ai", "chatgpt", "chat.openai", "gemini.google", "perplexity", "copilot"] },
+    { "category": "AI Research",     "match": ["claude.ai", "claude", "chatgpt", "chat.openai", "gemini.google", "gemini", "perplexity", "copilot"] },
     { "category": "Dev Tools",       "match": ["visual studio code", " - vscode", "github", "gitlab", "bitbucket", "postman", "windows powershell", "cmd.exe", "windows terminal"] },
-    { "category": "PM/Docs",         "match": ["jira", "linear", "asana", "trello", "monday.com", "notion", "confluence", "docs.google", "sheets.google", "slides.google", "drive.google", "onedrive", "word", "powerpoint", "onenote", " - excel"] },
+    { "category": "PM/Docs",         "match": ["jira", "linear", "asana", "trello", "monday.com", "notion", "confluence", "docs.google", "google docs", "sheets.google", "google sheets", "slides.google", "google slides", "drive.google", "google drive", "onedrive", "word", "powerpoint", "onenote", " - excel"] },
     { "category": "Communication",   "match": ["slack", "outlook", "gmail", "mail.google", "whatsapp", "telegram"] },
     { "category": "Design",          "match": ["figma", "miro", "canva"] },
     { "category": "Browsing/Research", "match": ["chrome", "edge", "firefox", "brave"] }

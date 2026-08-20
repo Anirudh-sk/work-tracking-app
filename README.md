@@ -51,7 +51,11 @@ Edit `config.json`:
   (e.g. `"chrome"` → Browsing/Research).
 - `default_category` — bucket for anything that matches nothing
 - `idle_threshold_seconds` — stop counting time after this many seconds with no
-  keyboard/mouse input (default 180 = 3 min)
+  keyboard/mouse input, if you've also switched away from the app you were
+  tracking (default 300 = 5 min)
+- `idle_threshold_same_window_seconds` — same idea but applies while you're
+  still sitting in the same app (e.g. reading a long doc or AI response) —
+  more generous since no input doesn't mean you're away (default 600 = 10 min)
 - `min_session_seconds` — drop sessions shorter than this (default 5) so flicking
   through windows doesn't spam the log
 
