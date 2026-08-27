@@ -1,0 +1,25 @@
+# Tracking data — personal activity log, never commit
+activity_log.xlsx
+activity_log_pending.csv
+
+# Runtime logs / pid files
+dash_err.log
+dash_out.log
+dash_pid.txt
+tracker_pid.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
